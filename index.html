@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Transmission Media — Wave Simulation (Team)</title>
+  <title>Transmission Media – Wave Simulation (Team)</title>
 
   <!-- FontAwesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -24,9 +24,6 @@
     .logo-placeholder{font-weight:700;color:#071025;font-size:20px}
     .title-block h1{font-size:1.4rem;margin:0}
     .lead{color:var(--muted);margin-top:6px;font-size:0.95rem;max-width:760px}
-    .logo-uploader{position:absolute;right:-10px;bottom:-10px;background:rgba(0,0,0,0.4);padding:6px;border-radius:10px;backdrop-filter: blur(4px)}
-    .logo-uploader input{display:none}
-    .logo-uploader label{cursor:pointer;color:#fff;font-size:0.85rem;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.03)}
     /* Controls */
     .controls{display:flex;gap:12px;align-items:center;margin:18px 0}
     .btn{background:linear-gradient(90deg,var(--accent),#8b5cf6);border:0;color:#071025;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;gap:10px;align-items:center;box-shadow:0 8px 26px rgba(56,189,248,0.08)}
@@ -34,15 +31,15 @@
     .hint{color:var(--muted);font-size:0.9rem;margin-left:6px}
     /* Grid & Cards */
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);position:relative;overflow:hidden;min-height:210px;transition:transform .4s}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden;min-height:210px;transition:transform .4s}
     .card:hover{transform:translateY(-6px)}
     .card-title{display:flex;gap:12px;align-items:center;margin-bottom:12px}
     .icon{width:44px;height:44;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(255,255,255,0.02)}
     .card-sub{color:var(--muted);font-size:0.9rem}
     .transmission-area{position:relative;height:120px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02);overflow:hidden;display:flex;align-items:center;padding:10px}
-    .device{width:72px;flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10}
+    .device{width:72px;flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10;background:rgba(255,255,255,0.04);padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.1)}
     .dev-label{color:var(--muted);font-size:0.82rem}
-    .wave-canvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
+    .wave-canvas{position:absolute;left:72px;top:0;width:calc(100% - 144px);height:100%;z-index:2;pointer-events:none}
     .badge{position:absolute;right:14px;top:14px;background:rgba(255,255,255,0.02);color:var(--muted);padding:6px 10px;border-radius:8px;font-weight:600;font-size:0.8rem;border:1px solid rgba(255,255,255,0.02)}
     .stats-row{display:flex;gap:12px;margin-top:12px;align-items:center}
     .speed-bar{height:8px;border-radius:6px;background:rgba(255,255,255,0.03);overflow:hidden;flex:1}
@@ -51,19 +48,71 @@
     .speed-fiber{background:linear-gradient(90deg,var(--fiber),#0ea5e9)}
     .speed-wireless{background:linear-gradient(90deg,var(--wireless),#ec4899)}
     .speed-infrared{background:linear-gradient(90deg,var(--infrared),#c084fc)}
-    /* Team section */
-    .team-section{margin-top:28px}
-    .team-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .member-card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:14px;border-radius:12px;text-align:center;transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden}
-    .member-card:hover{transform:translateY(-8px);box-shadow:0 14px 36px rgba(56,189,248,0.06)}
-    .member-img{width:100%;height:160px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center}
-    .member-img img{width:100%;height:100%;object-fit:cover;display:block}
-    .member-name{margin-top:10px;font-weight:700}
-    .member-role{color:var(--muted);font-size:0.9rem;margin-top:6px}
-    .photo-uploader{position:absolute;left:10px;bottom:10px}
-    .photo-uploader input{display:none}
-    .photo-uploader label{font-size:0.8rem;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.25);cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,0.03)}
+
+    
+ /* Team section */
+.team-section {
+  margin-top: 28px;
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.member-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform .35s, box-shadow .35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.member-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 36px rgba(56,189,248,0.06);
+}
+
+.member-img {
+  width: 100%;
+  aspect-ratio: 3 / 4; /* maintains portrait ratio */
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.member-name {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.member-role {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
     /* Footer ripple */
     footer{color:var(--muted);text-align:center;margin-top:26px;font-size:0.9rem;position:relative;padding-top:30px}
     #footerWave{position:absolute;left:0;bottom:0;width:100%;height:18px;pointer-events:none;opacity:0.7}
@@ -76,16 +125,16 @@
   <div class="wrap">
     <header>
       <div class="brand" style="flex:1;align-items:center">
-        <div class="logo-wrap" id="logoWrap">
-          <!-- placeholder logo image -->
-          <img id="schoolLogo" src="uploads\logo.png" alt="School Logo" onerror="this.style.display='none'">
-          <div class="logo-placeholder" id="logoText"></div>
+        <!-- Logo Section -->
+<section class="logo-section" style="text-align:center; margin-top:30px;">
+  <img src="uploads/logo.png" alt="Project Logo" class="project-logo" style="width:120px; height:auto; border-radius:12px;">
+  <h2 style="margin-top:10px;">Project Title Here</h2>
+  <p style="color:var(--muted)">School of Computing and Technology</p>
+</section>
 
-         
-        </div>
 
         <div class="title-block">
-          <h1>Transmission Media — Wave Simulation</h1>
+          <h1>Transmission Media – Wave Simulation</h1>
           <p class="lead">Visualize how different transmission media carry signals as waves: Copper, Fiber Optic, Wireless (radio), and Infrared. Click <strong>Start Transmission</strong> to run.</p>
         </div>
       </div>
@@ -94,7 +143,7 @@
     <div class="controls">
       <button class="btn" id="startBtn"><i class="fas fa-play"></i> Start Transmission</button>
       <button class="btn secondary" id="resetBtn"><i class="fas fa-rotate-right"></i> Reset</button>
-      <div class="hint">Animations start on button press. Upload a logo or member photos to personalize.</div>
+      <div class="hint">Animations start on button press.</div>
     </div>
 
     <div class="grid">
@@ -104,7 +153,7 @@
           <div class="icon" style="color:var(--copper);background:linear-gradient(90deg,rgba(250,204,21,0.06),transparent)"><i class="fas fa-bolt"></i></div>
           <div>
             <div style="font-weight:700">Copper Cable</div>
-            <div class="card-sub">Electrical signal — low-frequency waves, susceptible to EMI</div>
+            <div class="card-sub">Electrical signal – low-frequency waves, susceptible to EMI</div>
           </div>
         </div>
 
@@ -135,7 +184,7 @@
           <div class="icon" style="color:var(--fiber);background:linear-gradient(90deg,rgba(34,211,238,0.06),transparent)"><i class="fas fa-lightbulb"></i></div>
           <div>
             <div style="font-weight:700">Fiber Optic</div>
-            <div class="card-sub">Light pulses — high-frequency waves, low loss</div>
+            <div class="card-sub">Light pulses – high-frequency waves, low loss</div>
           </div>
         </div>
 
@@ -166,7 +215,7 @@
           <div class="icon" style="color:var(--wireless);background:linear-gradient(90deg,rgba(244,63,94,0.06),transparent)"><i class="fas fa-broadcast-tower"></i></div>
           <div>
             <div style="font-weight:700">Wireless (Radio)</div>
-            <div class="card-sub">Radio waves — propagating waves, multi-path effects</div>
+            <div class="card-sub">Radio waves – propagating waves, multi-path effects</div>
           </div>
         </div>
 
@@ -197,7 +246,7 @@
           <div class="icon" style="color:var(--infrared);background:linear-gradient(90deg,rgba(168,85,247,0.06),transparent)"><i class="fas fa-satellite-dish"></i></div>
           <div>
             <div style="font-weight:700">Infrared</div>
-            <div class="card-sub">Infrared light — line-of-sight, short range</div>
+            <div class="card-sub">Infrared light – line-of-sight, short range</div>
           </div>
         </div>
 
@@ -224,177 +273,204 @@
     </div>
 
     <!-- Team Section -->
-    <section class="team-section">
-      <div class="team-header">
-        <h2 style="margin:0">Project Team Members</h2>
-        <div style="color:var(--muted)"></div>
-      </div>
+ <section class="team-section">
+  <div class="team-header">
+    <h2 style="margin:0">Project Team Members</h2>
+    <div style="color:var(--muted)"></div>
+  </div>
 
-      <div class="team-grid" id="teamGrid">
-        <!-- Member 1 -->
-        <div class="member-card">
-          <div class="member-img" id="mimg1"><img src="uploads/jay.JPG" alt="Justice Simon Zotoo" onerror="this.style.display='none'"><div style="padding:10px;color:var(--muted)"></div></div>
-          <div class="member-name">Justice Simon Zotoo</div>
-          <div class="member-role">Presenter / Developer</div>
-          <div class="photo-uploader"><input id="mfile1" type="file" accept="image/*"><label for="mfile1"><i class=""></i> </label></div>
-        </div>
+  <div class="team-grid" id="teamGrid">
+    <!-- Member 1 -->
+    <div class="member-card">
+      <img src="uploads\jay.JPG" alt="Justice Simon Zotoo" class="member-img" />
+      <div class="member-name">Justice Simon Zotoo</div>
+      <div class="member-role">Presenter / Developer</div>
+    </div>
 
-        <!-- Member 2 -->
-        <div class="member-card">
-          <div class="member-img" id="mimg2"><img src="uploads/rufai.jpeg" alt="Rufai Ancordi" onerror="this.style.display='none'"><div style="padding:10px;color:var(--muted)"></div></div>
-          <div class="member-name">Rufai Ancordi</div>
-          <div class="member-role">Backend Developer</div>
-          <div class="photo-uploader"><input id="mfile2" type="file" accept="image/*"><label for="mfile2"><i class=""></i> </label></div>
-        </div>
+    <!-- Member 2 -->
+    <div class="member-card">
+      <img src="uploads\rufai.jpeg" alt="Rufai Ancordi" class="member-img" />
+      <div class="member-name">Rufai Ancordi</div>
+      <div class="member-role">Backend Developer</div>
+    </div>
 
-        <!-- Member 3 -->
-        <div class="member-card">
-          <div class="member-img" id="mimg3"><img src="uploads/thess.jpg" alt="Theressa Afreh" onerror="this.style.display='none'"><div style="padding:10px;color:var(--muted)"></div></div>
-          <div class="member-name">Theressa Afreh</div>
-          <div class="member-role">Frontend / UI</div>
-          <div class="photo-uploader"><input id="mfile3" type="file" accept="image/*"><label for="mfile3"><i class=""></i> </label></div>
-        </div>
+    <!-- Member 3 -->
+    <div class="member-card">
+      <img src="uploads\thess.jpg" alt="Theressa Afreh" class="member-img" />
+      <div class="member-name">Theressa Afreh</div>
+      <div class="member-role">Frontend / UI</div>
+    </div>
 
-        <!-- Member 4 -->
-        <div class="member-card">
-          <div class="member-img" id="mimg4"><img src="uploads/germain.jpeg" alt="Germain Okyere Sasu" onerror="this.style.display='none'"><div style="padding:10px;color:var(--muted)"></div></div>
-          <div class="member-name">Germain Okyere Sasu</div>
-          <div class="member-role">Research / Tester</div>
-          <div class="photo-uploader"><input id="mfile4" type="file" accept="image/*"><label for="mfile4"><i class=""></i> </label></div>
-        </div>
-      </div>
-    </section>
+    <!-- Member 4 -->
+    <div class="member-card">
+      <img src="uploads\germain.jpeg" alt="Germain Okyere Sasu" class="member-img" />
+      <div class="member-name">Germain Okyere Sasu</div>
+      <div class="member-role">Research / Tester</div>
+    </div>
+  </div>
+</section>
+
 
     <footer>
-      Transmission Media Simulation • WIUC College • Distributed Systems — Group 1
-      <canvas id="footerWave"></canvas>
+      Transmission Media Simulation • WIUC College • Distributed Systems – Group 1
+
     </footer>
   </div>
 
-  <script>
-    /* Wave engine (same as before, reused) */
-    class WaveCanvas {
-      constructor(canvasId, options = {}) {
-        this.canvas = document.getElementById(canvasId);
-        if (!this.canvas) return;
-        this.ctx = this.canvas.getContext('2d');
-        this.width = 0; this.height = 0; this.t = 0;
-        this.options = Object.assign({ color:'#ffffff', amplitude:18, frequency:0.02, speed:0.08, lineWidth:2.5, layers:2, phaseOffset:0, verticalOffset:0 }, options);
-        this.running = false; this.resize(); window.addEventListener('resize', () => this.resize());
-      }
-      resize(){
-        if (!this.canvas) return;
-        const rect = this.canvas.getBoundingClientRect();
-        this.width = Math.max(200, Math.floor(rect.width));
-        this.height = Math.max(60, Math.floor(rect.height));
-        const ratio = (window.devicePixelRatio || 1);
-        this.canvas.width = this.width * ratio;
-        this.canvas.height = this.height * ratio;
-        this.canvas.style.width = this.width + 'px';
-        this.canvas.style.height = this.height + 'px';
-        this.ctx.setTransform(ratio,0,0,ratio,0,0);
-      }
-      start(){ if (!this.canvas) return; this.running = true; this.t=0; this._frame(); }
-      stop(){ this.running = false; }
-      _frame(){ if (!this.running) return; this._draw(); this.t += this.options.speed; requestAnimationFrame(()=>this._frame()); }
-      _draw(){
-        const ctx = this.ctx, w = this.width, h = this.height; ctx.clearRect(0,0,w,h);
-        const baseY = h/2 + (this.options.verticalOffset || 0);
-        for (let layer=0; layer<this.options.layers; layer++){
-          const amp = this.options.amplitude * (1 - layer*0.35);
-          const freq = this.options.frequency * (1 + layer*0.12);
-          const phase = this.t + (layer * this.options.phaseOffset);
-          ctx.beginPath();
-          const grad = ctx.createLinearGradient(0,0,w,0);
-          grad.addColorStop(0, this._withAlpha(this.options.color, 0.05 + layer*0.1));
-          grad.addColorStop(0.5, this._withAlpha(this.options.color, 0.45));
-          grad.addColorStop(1, this._withAlpha(this.options.color, 0.05 + layer*0.1));
-          ctx.strokeStyle = grad; ctx.lineWidth = this.options.lineWidth * (1 - layer*0.25);
-          let first = true;
-          for (let x=0;x<=w;x+=2){
-            const y = baseY + Math.sin(x*freq + phase) * amp * Math.sin(this.t*0.6 + layer);
-            if (first){ ctx.moveTo(x,y); first=false } else ctx.lineTo(x,y);
-          }
-          ctx.stroke();
-          // inner bright
-          ctx.beginPath(); ctx.strokeStyle = this._withAlpha(this.options.color, 0.9); ctx.lineWidth = Math.max(0.6,1.2-layer*0.2);
-          first = true;
-          for (let x=0;x<=w;x+=2){
-            const y = baseY + Math.sin(x*freq + phase + 0.6) * (amp*0.45) * Math.cos(this.t*0.8 + layer*0.4);
-            if (first){ ctx.moveTo(x,y); first=false } else ctx.lineTo(x,y);
-          }
-          ctx.stroke();
-        }
-        this._drawTravelers();
-      }
-      _drawTravelers(){
-        const ctx = this.ctx, w = this.width, h = this.height; const baseY = h/2 + (this.options.verticalOffset || 0);
-        const count = 6;
-        for (let i=0;i<count;i++){
-          const phasePos = ((this.t * 40) + i* (w / count)) % w;
-          const freq = this.options.frequency; const amp = this.options.amplitude;
-          const y = baseY + Math.sin(phasePos*freq + this.t) * amp*0.6;
-          ctx.beginPath();
-          ctx.fillStyle = this._withAlpha(this.options.color, 0.95 - i*0.06);
-          const size = 3 + (i%3);
-          ctx.arc(phasePos, y, size, 0, Math.PI*2); ctx.fill();
-          ctx.beginPath(); ctx.fillStyle = this._withAlpha(this.options.color, 0.06); ctx.arc(phasePos, y, size*5, 0, Math.PI*2); ctx.fill();
-        }
-      }
-      _withAlpha(hex,alpha){ const c = hex.replace('#',''); const r=parseInt(c.substring(0,2),16); const g=parseInt(c.substring(2,4),16); const b=parseInt(c.substring(4,6),16); return `rgba(${r},${g},${b},${alpha})`; }
+<script>
+  /* Wave engine (same as before, reused) */
+  class WaveCanvas {
+    constructor(canvasId, options = {}) {
+      this.canvas = document.getElementById(canvasId);
+      if (!this.canvas) return;
+      this.ctx = this.canvas.getContext('2d');
+      this.width = 0; this.height = 0; this.t = 0;
+      // Added 'pulseSpeed' to the options
+      this.options = Object.assign({ color:'#ffffff', amplitude:18, frequency:0.02, speed:0.08, lineWidth:2.5, layers:2, phaseOffset:0, verticalOffset:0, pulseMode:false, pulseInterval:60, pulseSpeed: 3 }, options); // <-- CHANGED
+      this.running = false; 
+      this.pulses = []; // for pulse mode
+      this.frameCount = 0;
+      this.resize(); 
+      window.addEventListener('resize', () => this.resize());
     }
-
-    // Create instances (don't auto-start)
-    const copperWave = new WaveCanvas('copperCanvas',{ color:'#facc15', amplitude:8, frequency:0.02, speed:0.035, lineWidth:2.2, layers:2, phaseOffset:0.6, verticalOffset:-6 });
-    const fiberWave = new WaveCanvas('fiberCanvas',{ color:'#22d3ee', amplitude:7, frequency:0.05, speed:0.22, lineWidth:3.4, layers:3, phaseOffset:0.25, verticalOffset:0 });
-    const wirelessWave = new WaveCanvas('wirelessCanvas',{ color:'#f43f5e', amplitude:20, frequency:0.025, speed:0.14, lineWidth:2.6, layers:3, phaseOffset:0.4, verticalOffset:0 });
-    const infraredWave = new WaveCanvas('infraredCanvas',{ color:'#a855f7', amplitude:14, frequency:0.035, speed:0.11, lineWidth:2.2, layers:2, phaseOffset:0.35, verticalOffset:0 });
-
-    // Footer wave (subtle)
-    const footerWave = new WaveCanvas('footerWave',{ color:'#38bdf8', amplitude:6, frequency:0.08, speed:0.06, lineWidth:1.2, layers:2, verticalOffset:2 });
-
-    // UI controls
-    const startBtn = document.getElementById('startBtn'), resetBtn = document.getElementById('resetBtn');
-    let started = false;
-    startBtn.addEventListener('click', () => {
-      if (started) return;
-      started = true; startBtn.innerHTML = '<i class="fas fa-play"></i> Running'; startBtn.style.opacity='0.9';
-      copperWave.start(); fiberWave.start(); wirelessWave.start(); infraredWave.start(); footerWave.start();
-      pulseSpeedBars();
-    });
-    resetBtn.addEventListener('click', ()=>{ stopAll(); clearAll(); started=false; startBtn.innerHTML='<i class="fas fa-play"></i> Start Transmission'; startBtn.style.opacity='1'; });
-
-    function stopAll(){ copperWave.stop(); fiberWave.stop(); wirelessWave.stop(); infraredWave.stop(); footerWave.stop(); }
-    function clearAll(){ ['copperCanvas','fiberCanvas','wirelessCanvas','infraredCanvas','footerWave'].forEach(id => { const c=document.getElementById(id); if(c) c.getContext && c.getContext('2d').clearRect(0,0,c.width,c.height); }); }
-    function pulseSpeedBars(){ const bars = document.querySelectorAll('.speed-fill'); bars.forEach((b,i)=>{ b.style.transform='scaleY(1.06)'; b.style.transition='transform 600ms cubic-bezier(.2,.9,.2,1)'; setTimeout(()=>{ b.style.transform='scaleY(1)'; }, 700 + i*120); }); }
-
-    // Logo upload handling
-    const logoInput = document.getElementById('logoInput'), schoolLogo = document.getElementById('schoolLogo'), logoText = document.getElementById('logoText');
-    logoInput.addEventListener('change', (e) => {
-      const f = e.target.files[0]; if(!f) return;
-      const reader = new FileReader(); reader.onload = (ev) => {
-        schoolLogo.src = ev.target.result; schoolLogo.style.display='block'; logoText.style.display='none';
-      }; reader.readAsDataURL(f);
-    });
-
-    // Member photo upload handlers
-    function bindMemberUpload(fileId, imgContainerId) {
-      const input = document.getElementById(fileId);
-      const cont = document.getElementById(imgContainerId);
-      input.addEventListener('change', (e)=> {
-        const f = e.target.files[0]; if(!f) return;
-        const reader = new FileReader(); reader.onload = (ev)=> {
-          // remove existing children and append img
-          cont.innerHTML = '';
-          const img = document.createElement('img'); img.src = ev.target.result; img.alt = 'member photo';
-          cont.appendChild(img);
-        }; reader.readAsDataURL(f);
+    resize(){
+      if (!this.canvas) return;
+      const rect = this.canvas.getBoundingClientRect();
+      this.width = Math.max(200, Math.floor(rect.width));
+      this.height = Math.max(60, Math.floor(rect.height));
+      const ratio = (window.devicePixelRatio || 1);
+      this.canvas.width = this.width * ratio;
+      this.canvas.height = this.height * ratio;
+      this.canvas.style.width = this.width + 'px';
+      this.canvas.style.height = this.height + 'px';
+      this.ctx.setTransform(ratio,0,0,ratio,0,0);
+    }
+    start(){ if (!this.canvas) return; this.running = true; this.t=0; this.frameCount=0; this.pulses=[]; this._frame(); }
+    stop(){ this.running = false; this.pulses=[]; }
+    _frame(){ if (!this.running) return; this._draw(); this.t += this.options.speed; this.frameCount++; requestAnimationFrame(()=>this._frame()); }
+    _draw(){
+      const ctx = this.ctx, w = this.width, h = this.height; 
+      ctx.clearRect(0,0,w,h);
+      
+      if (this.options.pulseMode) {
+        this._drawPulseMode();
+      } else {
+        this._drawContinuousMode();
+      }
+    }
+    
+    _drawContinuousMode(){
+      const ctx = this.ctx, w = this.width, h = this.height;
+      const baseY = h/2 + (this.options.verticalOffset || 0);
+      for (let layer=0; layer<this.options.layers; layer++){
+        const amp = this.options.amplitude * (1 - layer*0.35);
+        const freq = this.options.frequency * (1 + layer*0.12);
+        const phase = this.t + (layer * this.options.phaseOffset);
+        ctx.beginPath();
+        const grad = ctx.createLinearGradient(0,0,w,0);
+        grad.addColorStop(0, this._withAlpha(this.options.color, 0.05 + layer*0.1));
+        grad.addColorStop(0.5, this._withAlpha(this.options.color, 0.45));
+        grad.addColorStop(1, this._withAlpha(this.options.color, 0.05 + layer*0.1));
+        ctx.strokeStyle = grad; ctx.lineWidth = this.options.lineWidth * (1 - layer*0.25);
+        let first = true;
+        for (let x=0;x<=w;x+=2){
+          const y = baseY + Math.sin(x*freq + phase) * amp * Math.sin(this.t*0.6 + layer);
+          if (first){ ctx.moveTo(x,y); first=false } else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        // inner bright
+        ctx.beginPath(); ctx.strokeStyle = this._withAlpha(this.options.color, 0.9); ctx.lineWidth = Math.max(0.6,1.2-layer*0.2);
+        first = true;
+        for (let x=0;x<=w;x+=2){
+          const y = baseY + Math.sin(x*freq + phase + 0.6) * (amp*0.45) * Math.cos(this.t*0.8 + layer*0.4);
+          if (first){ ctx.moveTo(x,y); first=false } else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      this._drawTravelers();
+    }
+    
+    _drawPulseMode(){
+      const ctx = this.ctx, w = this.width, h = this.height;
+      const baseY = h/2 + (this.options.verticalOffset || 0);
+      
+      // Emit new pulse every pulseInterval frames
+      if (this.frameCount % this.options.pulseInterval === 0) {
+        this.pulses.push({ x: 0, age: 0, radius: 0 });
+      }
+      
+      // Update and draw pulses
+      this.pulses = this.pulses.filter(pulse => {
+        pulse.x += this.options.pulseSpeed; // <-- CHANGED to use the new option
+        pulse.age++;
+        pulse.radius = Math.min(pulse.age * 0.8, 30);
+        
+        if (pulse.x > w + 50) return false;
+        
+        const rings = 4;
+        for (let ring = 0; ring < rings; ring++) {
+          const ringRadius = pulse.radius - (ring * 8);
+          if (ringRadius <= 0) continue;
+          
+          const alpha = Math.max(0, 0.6 - (ring * 0.15) - (pulse.age * 0.005));
+          
+          ctx.beginPath();
+          ctx.strokeStyle = this._withAlpha(this.options.color, alpha);
+          ctx.lineWidth = 2.5 - (ring * 0.4);
+          ctx.arc(pulse.x, baseY, ringRadius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        
+        ctx.beginPath();
+        ctx.fillStyle = this._withAlpha(this.options.color, 0.9);
+        ctx.arc(pulse.x, baseY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        return true;
       });
     }
-    bindMemberUpload('mfile1','mimg1'); bindMemberUpload('mfile2','mimg2'); bindMemberUpload('mfile3','mimg3'); bindMemberUpload('mfile4','mimg4');
+    
+    _drawTravelers(){
+      const ctx = this.ctx, w = this.width, h = this.height; const baseY = h/2 + (this.options.verticalOffset || 0);
+      const count = 6;
+      for (let i=0;i<count;i++){
+        const phasePos = ((this.t * 40) + i* (w / count)) % w;
+        const freq = this.options.frequency; const amp = this.options.amplitude;
+        const y = baseY + Math.sin(phasePos*freq + this.t) * amp*0.6;
+        ctx.beginPath();
+        ctx.fillStyle = this._withAlpha(this.options.color, 0.95 - i*0.06);
+        const size = 3 + (i%3);
+        ctx.arc(phasePos, y, size, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = this._withAlpha(this.options.color, 0.06); ctx.arc(phasePos, y, size*5, 0, Math.PI*2); ctx.fill();
+      }
+    }
+    _withAlpha(hex,alpha){ const c = hex.replace('#',''); const r=parseInt(c.substring(0,2),16); const g=parseInt(c.substring(2,4),16); const b=parseInt(c.substring(4,6),16); return `rgba(${r},${g},${b},${alpha})`; }
+  }
 
-    // ensure canvases sized on load
-    window.addEventListener('load', ()=>{ copperWave.resize && copperWave.resize(); fiberWave.resize && fiberWave.resize(); wirelessWave.resize && wirelessWave.resize(); infraredWave.resize && infraredWave.resize(); footerWave.resize && footerWave.resize(); });
-  </script>
+  // Create instances - Reverted speeds for continuous waves and added new pulseSpeed
+  const copperWave = new WaveCanvas('copperCanvas',{ color:'#facc15', amplitude:8, frequency:0.02, speed:0.035, lineWidth:2.2, layers:2, phaseOffset:0.6, verticalOffset:-6 });
+  const fiberWave = new WaveCanvas('fiberCanvas',{ color:'#22d3ee', amplitude:7, frequency:0.05, speed:0.22, lineWidth:3.4, layers:3, phaseOffset:0.25, verticalOffset:0 });
+  const wirelessWave = new WaveCanvas('wirelessCanvas',{ color:'#f43f5e', pulseMode:true, pulseInterval:25, verticalOffset:0, pulseSpeed: 6 }); /* <-- ADDED faster pulseSpeed */
+  const infraredWave = new WaveCanvas('infraredCanvas',{ color:'#a855f7', pulseMode:true, pulseInterval:70, verticalOffset:0, pulseSpeed: 2 }); /* <-- ADDED slower pulseSpeed */
+
+
+  // UI controls
+  const startBtn = document.getElementById('startBtn'), resetBtn = document.getElementById('resetBtn');
+  let started = false;
+  startBtn.addEventListener('click', () => {
+    if (started) return;
+    started = true; startBtn.innerHTML = '<i class="fas fa-play"></i> Running'; startBtn.style.opacity='0.9';
+    copperWave.start(); fiberWave.start(); wirelessWave.start(); infraredWave.start();
+    pulseSpeedBars();
+  });
+  resetBtn.addEventListener('click', ()=>{ stopAll(); clearAll(); started=false; startBtn.innerHTML='<i class="fas fa-play"></i> Start Transmission'; startBtn.style.opacity='1'; });
+
+  function stopAll(){ copperWave.stop(); fiberWave.stop(); wirelessWave.stop(); infraredWave.stop(); }
+  function clearAll(){ ['copperCanvas','fiberCanvas','wirelessCanvas','infraredCanvas'].forEach(id => { const c=document.getElementById(id); if(c) c.getContext && c.getContext('2d').clearRect(0,0,c.width,c.height); }); }
+  function pulseSpeedBars(){ const bars = document.querySelectorAll('.speed-fill'); bars.forEach((b,i)=>{ b.style.transform='scaleY(1.06)'; b.style.transition='transform 600ms cubic-bezier(.2,.9,.2,1)'; setTimeout(()=>{ b.style.transform='scaleY(1)'; }, 700 + i*120); }); }
+
+  // ensure canvases sized on load
+  window.addEventListener('load', ()=>{ copperWave.resize && copperWave.resize(); fiberWave.resize && fiberWave.resize(); wirelessWave.resize && wirelessWave.resize(); infraredWave.resize && infraredWave.resize(); });
+ </script>
 </body>
 </html>
